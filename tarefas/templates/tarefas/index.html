@@ -2,6 +2,41 @@
 
 {% block content %}
 
-<h1>Primeiro teste</h1>
+<h1>Tarefas</h1>
+    <table border="1">
+        <thead>
+            <tr>
+              <th>Título</th>
+              <th>Descrição</th>
+              <th>Status</th>
+              <th>Data de Criação</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for tarefa in tarefas %}
+            <tr>
+                <td>{{ tarefa.nome }}</td>
+                <td>{{ tarefa.descricao }}</td>
+                <td>{% if tarefa.concluida %}</td>
+                        Concluída
+                    {% else %}
+                        Pendente
+                    {% endif %}
+                <td>{{ tarefa.data_adicionada }}</td>
+            <tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Nenhuma tarefa foi encontrada.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+    <h2>Adicione uma tarefa</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Adicionar</button>
+    </form>
 
 {% endblock content %}
