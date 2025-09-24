@@ -17,13 +17,26 @@
             <tr>
                 <td>{{ tarefa.nome }}</td>
                 <td>{{ tarefa.descricao }}</td>
-                <td>{% if tarefa.concluida %}</td>
-                        Concluída
+                <td>
+                    {% if tarefa.status %}
+                       Concluída
                     {% else %}
-                        Pendente
+                       Pendente
                     {% endif %}
+                </td>
                 <td>{{ tarefa.data_adicionada }}</td>
-            <tr>
+                <td>
+                    <form method="POST" action="{%  url 'tarefas:editar_tarefa' tarefa.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Editar</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="POST" action="{%  url 'tarefas:deletar_tarefa' tarefa.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Deletar</button>
+                    </form>
+            </tr>
             {% empty %}
             <tr>
                 <td colspan="4">Nenhuma tarefa foi encontrada.</td>
@@ -31,12 +44,19 @@
         {% endfor %}
         </tbody>
     </table>
+    <br>
+    <form method="POST" action="{%  url 'tarefas:index' %}">
+        {% csrf_token %}
+        <button type="submit">Adicionar Tarefa</button>
+    </form>
     <hr>
-    <h2>Adicione uma tarefa</h2>
+    <h2>{% if modo == 'editar' %}Editar Tarefa{% else %}Criar Tarefa{% endif %}</h2>
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Adicionar</button>
+        <button type="submit">
+            {% if modo == 'editar' %}Atualizar{% else %}Criar{% endif %}
+        </button>
     </form>
 
 {% endblock content %}
